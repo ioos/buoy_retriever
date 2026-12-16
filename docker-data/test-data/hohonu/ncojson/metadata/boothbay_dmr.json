@@ -130,9 +130,7 @@
   },
   "variables": {
     "latitude": {
-      "shape": [
-        "row"
-      ],
+      "shape": ["row"],
       "type": "float",
       "attributes": {
         "_CoordinateAxisType": {
@@ -141,10 +139,7 @@
         },
         "actual_range": {
           "type": "float",
-          "data": [
-            43.8423,
-            43.8423
-          ]
+          "data": [43.8423, 43.8423]
         },
         "axis": {
           "type": "char",
@@ -177,9 +172,7 @@
       }
     },
     "longitude": {
-      "shape": [
-        "row"
-      ],
+      "shape": ["row"],
       "type": "float",
       "attributes": {
         "_CoordinateAxisType": {
@@ -188,10 +181,7 @@
         },
         "actual_range": {
           "type": "float",
-          "data": [
-            -69.64,
-            -69.64
-          ]
+          "data": [-69.64, -69.64]
         },
         "axis": {
           "type": "char",
@@ -224,9 +214,7 @@
       }
     },
     "time": {
-      "shape": [
-        "row"
-      ],
+      "shape": ["row"],
       "type": "double",
       "attributes": {
         "_CoordinateAxisType": {
@@ -264,9 +252,7 @@
       }
     },
     "navd88_meters": {
-      "shape": [
-        "row"
-      ],
+      "shape": ["row"],
       "type": "double",
       "attributes": {
         "_FillValue": {
@@ -275,10 +261,7 @@
         },
         "actual_range": {
           "type": "double",
-          "data": [
-            -4.542,
-            3.636
-          ]
+          "data": [-4.542, 3.636]
         },
         "ancillary_variables": {
           "type": "char",
@@ -315,9 +298,7 @@
       }
     },
     "navd88_feet": {
-      "shape": [
-        "row"
-      ],
+      "shape": ["row"],
       "type": "double",
       "attributes": {
         "_FillValue": {
@@ -326,10 +307,7 @@
         },
         "actual_range": {
           "type": "double",
-          "data": [
-            -14.9,
-            11.93
-          ]
+          "data": [-14.9, 11.93]
         },
         "coordinates": {
           "type": "char",
@@ -354,9 +332,7 @@
       }
     },
     "mhhw_meters": {
-      "shape": [
-        "row"
-      ],
+      "shape": ["row"],
       "type": "double",
       "attributes": {
         "_FillValue": {
@@ -365,10 +341,7 @@
         },
         "actual_range": {
           "type": "double",
-          "data": [
-            -5.114,
-            1.317
-          ]
+          "data": [-5.114, 1.317]
         },
         "ancillary_variables": {
           "type": "char",
@@ -401,9 +374,7 @@
       }
     },
     "mllw_meters": {
-      "shape": [
-        "row"
-      ],
+      "shape": ["row"],
       "type": "double",
       "attributes": {
         "_FillValue": {
@@ -412,10 +383,7 @@
         },
         "actual_range": {
           "type": "double",
-          "data": [
-            -2.112,
-            4.319
-          ]
+          "data": [-2.112, 4.319]
         },
         "ancillary_variables": {
           "type": "char",
@@ -448,17 +416,12 @@
       }
     },
     "navd88_meters_qartod_gross_range_test": {
-      "shape": [
-        "row"
-      ],
+      "shape": ["row"],
       "type": "int",
       "attributes": {
         "actual_range": {
           "type": "int",
-          "data": [
-            1,
-            9
-          ]
+          "data": [1, 9]
         },
         "coordinates": {
           "type": "char",
@@ -470,13 +433,7 @@
         },
         "flag_values": {
           "type": "int64",
-          "data": [
-            1,
-            2,
-            3,
-            4,
-            9
-          ]
+          "data": [1, 2, 3, 4, 9]
         },
         "ioos_qc_config": {
           "type": "char",
@@ -513,17 +470,12 @@
       }
     },
     "navd88_meters_qartod_rate_of_change_test": {
-      "shape": [
-        "row"
-      ],
+      "shape": ["row"],
       "type": "int",
       "attributes": {
         "actual_range": {
           "type": "int",
-          "data": [
-            1,
-            9
-          ]
+          "data": [1, 9]
         },
         "coordinates": {
           "type": "char",
@@ -535,13 +487,7 @@
         },
         "flag_values": {
           "type": "int64",
-          "data": [
-            1,
-            2,
-            3,
-            4,
-            9
-          ]
+          "data": [1, 2, 3, 4, 9]
         },
         "ioos_qc_config": {
           "type": "char",
@@ -578,17 +524,12 @@
       }
     },
     "navd88_meters_qartod_spike_test": {
-      "shape": [
-        "row"
-      ],
+      "shape": ["row"],
       "type": "int",
       "attributes": {
         "actual_range": {
           "type": "int",
-          "data": [
-            1,
-            9
-          ]
+          "data": [1, 9]
         },
         "coordinates": {
           "type": "char",
@@ -600,13 +541,7 @@
         },
         "flag_values": {
           "type": "int64",
-          "data": [
-            1,
-            2,
-            3,
-            4,
-            9
-          ]
+          "data": [1, 2, 3, 4, 9]
         },
         "ioos_qc_config": {
           "type": "char",
@@ -643,17 +578,12 @@
       }
     },
     "navd88_meters_qartod_flat_line_test": {
-      "shape": [
-        "row"
-      ],
+      "shape": ["row"],
       "type": "int",
       "attributes": {
         "actual_range": {
           "type": "int",
-          "data": [
-            1,
-            9
-          ]
+          "data": [1, 9]
         },
         "coordinates": {
           "type": "char",
@@ -665,13 +595,7 @@
         },
         "flag_values": {
           "type": "int64",
-          "data": [
-            1,
-            2,
-            3,
-            4,
-            9
-          ]
+          "data": [1, 2, 3, 4, 9]
         },
         "ioos_qc_config": {
           "type": "char",
@@ -708,17 +632,12 @@
       }
     },
     "qartod_qc_rollup": {
-      "shape": [
-        "row"
-      ],
+      "shape": ["row"],
       "type": "int",
       "attributes": {
         "actual_range": {
           "type": "int",
-          "data": [
-            1,
-            9
-          ]
+          "data": [1, 9]
         },
         "coordinates": {
           "type": "char",
@@ -730,13 +649,7 @@
         },
         "flag_values": {
           "type": "int64",
-          "data": [
-            1,
-            2,
-            3,
-            4,
-            9
-          ]
+          "data": [1, 2, 3, 4, 9]
         },
         "ioos_qc_module": {
           "type": "char",
