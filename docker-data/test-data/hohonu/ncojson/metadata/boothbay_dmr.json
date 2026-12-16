@@ -1,0 +1,768 @@
+{
+  "attributes": {
+    "cdm_data_type": {
+      "type": "char",
+      "data": "Point"
+    },
+    "Conventions": {
+      "type": "char",
+      "data": "COARDS, CF-1.6, ACDD-1.3"
+    },
+    "creator_email": {
+      "type": "char",
+      "data": "hbarnes@gmri.org"
+    },
+    "creator_name": {
+      "type": "char",
+      "data": "Hannah Barnes"
+    },
+    "creator_type": {
+      "type": "char",
+      "data": "institution"
+    },
+    "creator_url": {
+      "type": "char",
+      "data": "https://gmri.org"
+    },
+    "Easternmost_Easting": {
+      "type": "double",
+      "data": -69.64
+    },
+    "featureType": {
+      "type": "char",
+      "data": "TimeSeries"
+    },
+    "geospatial_lat_max": {
+      "type": "double",
+      "data": 43.8423
+    },
+    "geospatial_lat_min": {
+      "type": "double",
+      "data": 43.8423
+    },
+    "geospatial_lat_units": {
+      "type": "char",
+      "data": "degrees_north"
+    },
+    "geospatial_lon_max": {
+      "type": "double",
+      "data": -69.64
+    },
+    "geospatial_lon_min": {
+      "type": "double",
+      "data": -69.64
+    },
+    "geospatial_lon_units": {
+      "type": "char",
+      "data": "degrees_east"
+    },
+    "infoUrl": {
+      "type": "char",
+      "data": "https://gmri.org/projects/assessing-coastal-flood-risk-maine-communities/"
+    },
+    "institution": {
+      "type": "char",
+      "data": "Gulf of Maine Research Institute"
+    },
+    "keywords": {
+      "type": "char",
+      "data": "gauge, mean, meter, mllw, MLLW_feet, MLLW_meter, msl, onset, sea, station, Temp, temperature, tide, water level"
+    },
+    "license": {
+      "type": "char",
+      "data": "The data may be used and redistributed for free but is not intended\nfor legal use, since it may contain inaccuracies. Neither the data\nContributor, ERD, NOAA, nor the United States Government, nor any\nof their employees or contractors, makes any warranty, express or\nimplied, including warranties of merchantability and fitness for a\nparticular purpose, or assumes any legal liability for the accuracy,\ncompleteness, or usefulness, of this information."
+    },
+    "Northernmost_Northing": {
+      "type": "double",
+      "data": 43.8423
+    },
+    "project": {
+      "type": "char",
+      "data": "NERACOOS"
+    },
+    "project_url": {
+      "type": "char",
+      "data": "https://neracoos.org"
+    },
+    "publisher_email": {
+      "type": "char",
+      "data": "info@neracoos.org"
+    },
+    "publisher_phone": {
+      "type": "char",
+      "data": "(603) 319 1785"
+    },
+    "publisher_url": {
+      "type": "char",
+      "data": "https://neracoos.org"
+    },
+    "Southernmost_Northing": {
+      "type": "double",
+      "data": 43.8423
+    },
+    "standard_name_vocabulary": {
+      "type": "char",
+      "data": "CF Standard Name Table v29"
+    },
+    "summary": {
+      "type": "char",
+      "data": "There are some things you should know about this station,\nbut these are not those things.\n"
+    },
+    "testOutOfDate": {
+      "type": "char",
+      "data": "now-1day"
+    },
+    "tidal_station_datum": {
+      "type": "char",
+      "data": "navd88_meters"
+    },
+    "title": {
+      "type": "char",
+      "data": "Department of Marine Resources, Boothbay Harbor, ME Hohonu tide gauge"
+    },
+    "Westernmost_Easting": {
+      "type": "double",
+      "data": -69.64
+    }
+  },
+  "dimensions": {
+    "row": 0
+  },
+  "variables": {
+    "latitude": {
+      "shape": [
+        "row"
+      ],
+      "type": "float",
+      "attributes": {
+        "_CoordinateAxisType": {
+          "type": "char",
+          "data": "Lat"
+        },
+        "actual_range": {
+          "type": "float",
+          "data": [
+            43.8423,
+            43.8423
+          ]
+        },
+        "axis": {
+          "type": "char",
+          "data": "Y"
+        },
+        "colorBarMaximum": {
+          "type": "double",
+          "data": 90.0
+        },
+        "colorBarMinimum": {
+          "type": "double",
+          "data": -90.0
+        },
+        "ioos_category": {
+          "type": "char",
+          "data": "Location"
+        },
+        "long_name": {
+          "type": "char",
+          "data": "Latitude"
+        },
+        "standard_name": {
+          "type": "char",
+          "data": "latitude"
+        },
+        "units": {
+          "type": "char",
+          "data": "degrees_north"
+        }
+      }
+    },
+    "longitude": {
+      "shape": [
+        "row"
+      ],
+      "type": "float",
+      "attributes": {
+        "_CoordinateAxisType": {
+          "type": "char",
+          "data": "Lon"
+        },
+        "actual_range": {
+          "type": "float",
+          "data": [
+            -69.64,
+            -69.64
+          ]
+        },
+        "axis": {
+          "type": "char",
+          "data": "X"
+        },
+        "colorBarMaximum": {
+          "type": "double",
+          "data": 180.0
+        },
+        "colorBarMinimum": {
+          "type": "double",
+          "data": -180.0
+        },
+        "ioos_category": {
+          "type": "char",
+          "data": "Location"
+        },
+        "long_name": {
+          "type": "char",
+          "data": "Longitude"
+        },
+        "standard_name": {
+          "type": "char",
+          "data": "longitude"
+        },
+        "units": {
+          "type": "char",
+          "data": "degrees_east"
+        }
+      }
+    },
+    "time": {
+      "shape": [
+        "row"
+      ],
+      "type": "double",
+      "attributes": {
+        "_CoordinateAxisType": {
+          "type": "char",
+          "data": "Time"
+        },
+        "axis": {
+          "type": "char",
+          "data": "T"
+        },
+        "calendar": {
+          "type": "char",
+          "data": "gregorian"
+        },
+        "ioos_category": {
+          "type": "char",
+          "data": "Time"
+        },
+        "long_name": {
+          "type": "char",
+          "data": "julian day (UT)"
+        },
+        "standard_name": {
+          "type": "char",
+          "data": "time"
+        },
+        "time_origin": {
+          "type": "char",
+          "data": "01-JAN-1970 00:00:00"
+        },
+        "units": {
+          "type": "char",
+          "data": "seconds since 1970-01-01T00:00:00Z"
+        }
+      }
+    },
+    "navd88_meters": {
+      "shape": [
+        "row"
+      ],
+      "type": "double",
+      "attributes": {
+        "_FillValue": {
+          "type": "double",
+          "data": null
+        },
+        "actual_range": {
+          "type": "double",
+          "data": [
+            -4.542,
+            3.636
+          ]
+        },
+        "ancillary_variables": {
+          "type": "char",
+          "data": "navd88_meters_qartod_flat_line_test navd88_meters_qartod_rate_of_change_test navd88_meters_qartod_gross_range_test navd88_meters_qartod_spike_test"
+        },
+        "coordinates": {
+          "type": "char",
+          "data": "latitude longitude"
+        },
+        "datum": {
+          "type": "char",
+          "data": "NAVD88"
+        },
+        "ioos_category": {
+          "type": "char",
+          "data": "Sea Level"
+        },
+        "long_name": {
+          "type": "char",
+          "data": "Sea surface height above geopotential datum"
+        },
+        "standard_name": {
+          "type": "char",
+          "data": "sea_surface_height_above_geopotential_datum"
+        },
+        "tidal_datum_offsets_meters": {
+          "type": "char",
+          "data": "{\"mhhw\": 1.438, \"mllw\": -1.564}"
+        },
+        "units": {
+          "type": "char",
+          "data": "m"
+        }
+      }
+    },
+    "navd88_feet": {
+      "shape": [
+        "row"
+      ],
+      "type": "double",
+      "attributes": {
+        "_FillValue": {
+          "type": "double",
+          "data": null
+        },
+        "actual_range": {
+          "type": "double",
+          "data": [
+            -14.9,
+            11.93
+          ]
+        },
+        "coordinates": {
+          "type": "char",
+          "data": "latitude longitude"
+        },
+        "datum": {
+          "type": "char",
+          "data": "NAVD88"
+        },
+        "ioos_category": {
+          "type": "char",
+          "data": "Sea Level"
+        },
+        "long_name": {
+          "type": "char",
+          "data": "Sea surface height above geopotential datum"
+        },
+        "units": {
+          "type": "char",
+          "data": "feet"
+        }
+      }
+    },
+    "mhhw_meters": {
+      "shape": [
+        "row"
+      ],
+      "type": "double",
+      "attributes": {
+        "_FillValue": {
+          "type": "double",
+          "data": null
+        },
+        "actual_range": {
+          "type": "double",
+          "data": [
+            -5.114,
+            1.317
+          ]
+        },
+        "ancillary_variables": {
+          "type": "char",
+          "data": "navd88_meters_qartod_flat_line_test navd88_meters_qartod_rate_of_change_test navd88_meters_qartod_gross_range_test navd88_meters_qartod_spike_test"
+        },
+        "coordinates": {
+          "type": "char",
+          "data": "latitude longitude"
+        },
+        "ioos_category": {
+          "type": "char",
+          "data": "Sea Level"
+        },
+        "long_name": {
+          "type": "char",
+          "data": "Mean Higher High Water height"
+        },
+        "meters_offset_from_station_datum": {
+          "type": "double",
+          "data": 1.438
+        },
+        "standard_name": {
+          "type": "char",
+          "data": "tidal_sea_surface_height_above_mean_higher_high_water"
+        },
+        "units": {
+          "type": "char",
+          "data": "m"
+        }
+      }
+    },
+    "mllw_meters": {
+      "shape": [
+        "row"
+      ],
+      "type": "double",
+      "attributes": {
+        "_FillValue": {
+          "type": "double",
+          "data": null
+        },
+        "actual_range": {
+          "type": "double",
+          "data": [
+            -2.112,
+            4.319
+          ]
+        },
+        "ancillary_variables": {
+          "type": "char",
+          "data": "navd88_meters_qartod_flat_line_test navd88_meters_qartod_rate_of_change_test navd88_meters_qartod_gross_range_test navd88_meters_qartod_spike_test"
+        },
+        "coordinates": {
+          "type": "char",
+          "data": "latitude longitude"
+        },
+        "ioos_category": {
+          "type": "char",
+          "data": "Sea Level"
+        },
+        "long_name": {
+          "type": "char",
+          "data": "Mean Lower Low Water"
+        },
+        "meters_offset_from_station_datum": {
+          "type": "double",
+          "data": -1.564
+        },
+        "standard_name": {
+          "type": "char",
+          "data": "tidal_sea_surface_height_above_mean_lower_low_water"
+        },
+        "units": {
+          "type": "char",
+          "data": "m"
+        }
+      }
+    },
+    "navd88_meters_qartod_gross_range_test": {
+      "shape": [
+        "row"
+      ],
+      "type": "int",
+      "attributes": {
+        "actual_range": {
+          "type": "int",
+          "data": [
+            1,
+            9
+          ]
+        },
+        "coordinates": {
+          "type": "char",
+          "data": "latitude longitude"
+        },
+        "flag_meanings": {
+          "type": "char",
+          "data": "GOOD UNKNOWN SUSPECT FAIL MISSING"
+        },
+        "flag_values": {
+          "type": "int64",
+          "data": [
+            1,
+            2,
+            3,
+            4,
+            9
+          ]
+        },
+        "ioos_qc_config": {
+          "type": "char",
+          "data": "{\"suspect_span\": [-2.2, 2.4], \"fail_span\": [-2.8, 2.8]}"
+        },
+        "ioos_qc_module": {
+          "type": "char",
+          "data": "qartod"
+        },
+        "ioos_qc_target": {
+          "type": "char",
+          "data": "navd88_meters"
+        },
+        "ioos_qc_test": {
+          "type": "char",
+          "data": "gross_range_test"
+        },
+        "long_name": {
+          "type": "char",
+          "data": "Gross Range Test Quality Flag"
+        },
+        "standard_name": {
+          "type": "char",
+          "data": "gross_range_test_quality_flag"
+        },
+        "valid_max": {
+          "type": "int",
+          "data": 9
+        },
+        "valid_min": {
+          "type": "int",
+          "data": 1
+        }
+      }
+    },
+    "navd88_meters_qartod_rate_of_change_test": {
+      "shape": [
+        "row"
+      ],
+      "type": "int",
+      "attributes": {
+        "actual_range": {
+          "type": "int",
+          "data": [
+            1,
+            9
+          ]
+        },
+        "coordinates": {
+          "type": "char",
+          "data": "latitude longitude"
+        },
+        "flag_meanings": {
+          "type": "char",
+          "data": "GOOD UNKNOWN SUSPECT FAIL MISSING"
+        },
+        "flag_values": {
+          "type": "int64",
+          "data": [
+            1,
+            2,
+            3,
+            4,
+            9
+          ]
+        },
+        "ioos_qc_config": {
+          "type": "char",
+          "data": "{\"threshold\": 0.001}"
+        },
+        "ioos_qc_module": {
+          "type": "char",
+          "data": "qartod"
+        },
+        "ioos_qc_target": {
+          "type": "char",
+          "data": "navd88_meters"
+        },
+        "ioos_qc_test": {
+          "type": "char",
+          "data": "rate_of_change_test"
+        },
+        "long_name": {
+          "type": "char",
+          "data": "Rate of Change Test Quality Flag"
+        },
+        "standard_name": {
+          "type": "char",
+          "data": "rate_of_change_test_quality_flag"
+        },
+        "valid_max": {
+          "type": "int",
+          "data": 9
+        },
+        "valid_min": {
+          "type": "int",
+          "data": 1
+        }
+      }
+    },
+    "navd88_meters_qartod_spike_test": {
+      "shape": [
+        "row"
+      ],
+      "type": "int",
+      "attributes": {
+        "actual_range": {
+          "type": "int",
+          "data": [
+            1,
+            9
+          ]
+        },
+        "coordinates": {
+          "type": "char",
+          "data": "latitude longitude"
+        },
+        "flag_meanings": {
+          "type": "char",
+          "data": "GOOD UNKNOWN SUSPECT FAIL MISSING"
+        },
+        "flag_values": {
+          "type": "int64",
+          "data": [
+            1,
+            2,
+            3,
+            4,
+            9
+          ]
+        },
+        "ioos_qc_config": {
+          "type": "char",
+          "data": "{\"suspect_threshold\": 0.3, \"fail_threshold\": 0.5}"
+        },
+        "ioos_qc_module": {
+          "type": "char",
+          "data": "qartod"
+        },
+        "ioos_qc_target": {
+          "type": "char",
+          "data": "navd88_meters"
+        },
+        "ioos_qc_test": {
+          "type": "char",
+          "data": "spike_test"
+        },
+        "long_name": {
+          "type": "char",
+          "data": "Spike Test Quality Flag"
+        },
+        "standard_name": {
+          "type": "char",
+          "data": "spike_test_quality_flag"
+        },
+        "valid_max": {
+          "type": "int",
+          "data": 9
+        },
+        "valid_min": {
+          "type": "int",
+          "data": 1
+        }
+      }
+    },
+    "navd88_meters_qartod_flat_line_test": {
+      "shape": [
+        "row"
+      ],
+      "type": "int",
+      "attributes": {
+        "actual_range": {
+          "type": "int",
+          "data": [
+            1,
+            9
+          ]
+        },
+        "coordinates": {
+          "type": "char",
+          "data": "latitude longitude"
+        },
+        "flag_meanings": {
+          "type": "char",
+          "data": "GOOD UNKNOWN SUSPECT FAIL MISSING"
+        },
+        "flag_values": {
+          "type": "int64",
+          "data": [
+            1,
+            2,
+            3,
+            4,
+            9
+          ]
+        },
+        "ioos_qc_config": {
+          "type": "char",
+          "data": "{\"tolerance\": 0.005, \"suspect_threshold\": 2000, \"fail_threshold\": 3000}"
+        },
+        "ioos_qc_module": {
+          "type": "char",
+          "data": "qartod"
+        },
+        "ioos_qc_target": {
+          "type": "char",
+          "data": "navd88_meters"
+        },
+        "ioos_qc_test": {
+          "type": "char",
+          "data": "flat_line_test"
+        },
+        "long_name": {
+          "type": "char",
+          "data": "Flat Line Test Quality Flag"
+        },
+        "standard_name": {
+          "type": "char",
+          "data": "flat_line_test_quality_flag"
+        },
+        "valid_max": {
+          "type": "int",
+          "data": 9
+        },
+        "valid_min": {
+          "type": "int",
+          "data": 1
+        }
+      }
+    },
+    "qartod_qc_rollup": {
+      "shape": [
+        "row"
+      ],
+      "type": "int",
+      "attributes": {
+        "actual_range": {
+          "type": "int",
+          "data": [
+            1,
+            9
+          ]
+        },
+        "coordinates": {
+          "type": "char",
+          "data": "latitude longitude"
+        },
+        "flag_meanings": {
+          "type": "char",
+          "data": "GOOD UNKNOWN SUSPECT FAIL MISSING"
+        },
+        "flag_values": {
+          "type": "int64",
+          "data": [
+            1,
+            2,
+            3,
+            4,
+            9
+          ]
+        },
+        "ioos_qc_module": {
+          "type": "char",
+          "data": "qartod"
+        },
+        "ioos_qc_test": {
+          "type": "char",
+          "data": "qc_rollup"
+        },
+        "long_name": {
+          "type": "char",
+          "data": "Aggregate Quality Flag"
+        },
+        "standard_name": {
+          "type": "char",
+          "data": "aggregate_quality_flag"
+        },
+        "valid_max": {
+          "type": "int",
+          "data": 9
+        },
+        "valid_min": {
+          "type": "int",
+          "data": 1
+        }
+      }
+    }
+  }
+}

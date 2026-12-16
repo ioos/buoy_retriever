@@ -225,18 +225,6 @@ services:
       retries: 15
       start_period: 30s
 
-  # this is a fakey placeholder service until asset-manager is integrated,
-  # at which point erddapper will get its metadata from the ACDD API endpoint
-  erddapper-metadata:
-    image: nginx:1.30.5
-    ports:
-      - "${BUOY_RETRIEVER_ERDDAPPER_METADATA_PORT:-8083}:80"
-    configs:
-      - source: erddapper_metadata_nginx_server
-        target: /etc/nginx/conf.d/00default.conf
-    volumes:
-      - ./docker-data/test-data/hohonu/ncojson/metadata:/ncojson:ro
-
   erddap:
     # replace with stable version after
     # https://github.com/ERDDAP/erddap/pull/582 is released (v2.32.0)
