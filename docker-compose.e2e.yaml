@@ -63,6 +63,21 @@ services:
       - ./pipeline/_dagster/workspace.yaml:/home/ioos/workspace.yaml:ro
       - ./pipeline/_dagster/dagster.yaml:/home/ioos/dagster.yaml:ro
 
+  # Alternate metadata service (to asset-docs-db) which serves static ncoJson files
+  # via an nginx webserver. We want to support any metadata service which can respond
+  # to a templated URL with an ncoJson metadata object.
+  # TODO: we should also load test data into an asset-docs-db instance in e2e tests
+  # and fetch metadata from there.
+  erddapper-metadata:
+    image: nginx:1.31.11
+    ports:
+      - "${BUOY_RETRIEVER_ERDDAPPER_METADATA_PORT:-8083}:80"
+    configs:
+      - source: erddapper_metadata_nginx_server
+        target: /etc/nginx/conf.d/00default.conf
+    volumes:
+      - ./docker-data/test-data/hohonu/ncojson/metadata:/ncojson:ro
+
   # aveva and s3_timeseries are never started by the e2e suite, but compose
   # validates every service's env_file just to parse the merged model --
   # and the base file points them at the gitignored docker-data/secret.env,
