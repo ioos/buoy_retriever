@@ -36,17 +36,22 @@ stop:
 logs:
 	docker compose logs -f
 
+# Set up pixi environment as root user, since ./backend may be mounted
+# into the container and owned by a user other than uwsgi/1001
+pixi-backend-install:
+	docker compose exec --user root backend pixi install
+
 # Run all pending migrations
-migrations:
+migrations: pixi-backend-install
 	docker compose exec backend pixi run python manage.py makemigrations
 
 # Create a blank migration file inside the backend container
-blank-migration:
+blank-migration: pixi-backend-install
 	# docker compose exec backend pixi run python manage.py makemigrations -n tide_data_types --empty deployments
 	docker compose exec backend pixi run python manage.py makemigrations --empty deployments
 
 # Auto generate migrations for any model changes
-migrate:
+migrate: pixi-backend-install
 	docker compose exec backend pixi run python manage.py migrate
 
 # Cleanup unused Docker resources
@@ -57,11 +62,11 @@ prune:
 	docker system prune -a
 
 # Create a superuser inside the backend container
-user:
+user: pixi-backend-install
 	docker compose exec backend pixi run python manage.py createsuperuser
 
 # Open a Django shell inside the backend container
-shell:
+shell: pixi-backend-install
 	docker compose exec backend pixi run python manage.py shell
 
 test-common:

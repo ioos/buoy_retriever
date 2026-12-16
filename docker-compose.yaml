@@ -37,7 +37,6 @@ services:
     image: buoy_retriever_backend
     command: "python manage.py runserver 0:8080"
     volumes:
-      # comment the following line if permissions errors are encountered when running make migrations
       - ./backend:/home/uwsgi/app:cached
       - ./docker-data/media:/media:cached
       - ./docker-data/static:/static:cached
