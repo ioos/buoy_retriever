@@ -107,3 +107,7 @@ services:
       - ./docker-data/common.env
       - ./docker-data/dagster.env
       - ./docker-data/secret.e2e.env
+
+  erddapper-metadata:
+    ports: !override
+      - "${BUOY_RETRIEVER_E2E_ERDDAPPER_METADATA_PORT:-14083}:80"
