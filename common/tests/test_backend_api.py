@@ -1,6 +1,7 @@
 from datetime import date
 from typing import Annotated
 
+import httpx
 import pytest
 from pydantic import Field
 
@@ -45,6 +46,70 @@ class HohonuDataset(config.DatasetBase):
     def monthly_partition_path(self):
         """Path to monthly partitions"""
         return self.safe_slug + "/" + self.slug + "_{partition_key_dt:%Y-%m}.nc"
+
+
+def test_api_client_key_requires_key(monkeypatch):
+    from common import backend_api
+
+    monkeypatch.setattr(backend_api, "BACKEND_API_KEY", "")
+    with pytest.raises(ValueError, match="BACKEND_API_KEY must be set"):
+        backend_api.api_client_key()
+
+
+def test_register_pipeline_skipped_in_runs(monkeypatch):
+    """Runs (DAGSTER_RUN_JOB_NAME set) must not re-register the pipeline"""
+    from common.backend_api import BackendAPIClient
+
+    def fail(*args, **kwargs):
+        raise AssertionError("httpx.post should not be called")
+
+    monkeypatch.setenv("DAGSTER_RUN_JOB_NAME", "some_job")
+    monkeypatch.setattr(httpx, "post", fail)
+
+    pipeline = config.PipelineConfig(
+        slug="hohonu",
+        name="Hohonu",
+        description="Fetch tide data from Hohonu's API",
+        dataset_config=HohonuConfig,
+    )
+    assert BackendAPIClient().register_pipeline(pipeline) is None
+
+
+def test_datasets_for_pipeline_skips_invalid(monkeypatch):
+    from common.backend_api import BackendAPIClient
+
+    valid = {
+        "slug": "good",
+        "config": {
+            "station": "s",
+            "hohonu_id": "h",
+            "start_date": "2026-01-01",
+            "latitude": 1.0,
+            "longitude": 2.0,
+        },
+        "config_state": "Published",
+        "created": "2026-01-01T00:00:00Z",
+        "edited": "2026-01-02T00:00:00Z",
+    }
+    invalid = {**valid, "slug": "bad", "config": {"station": "s"}}
+
+    def fake_get(url, **kwargs):
+        assert url.endswith("configs/by-pipeline/hohonu/")
+        assert kwargs["headers"] == {"X-API-KEY": "key"}
+        return httpx.Response(
+            200,
+            json=[invalid, valid],
+            request=httpx.Request("GET", url),
+        )
+
+    monkeypatch.setattr(httpx, "get", fake_get)
+
+    datasets = BackendAPIClient(api_key="key").datasets_for_pipeline(
+        "hohonu",
+        HohonuDataset,
+    )
+
+    assert [d.slug for d in datasets] == ["good"]
 
 
 @pytest.mark.vcr()
