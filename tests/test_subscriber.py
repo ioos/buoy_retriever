@@ -4,9 +4,9 @@ from unittest.mock import Mock
 import pytest
 from dagster import AssetKey
 
-from common.config import DatasetBase, DatasetConfigBase
-from common.config import subscriber as subscriber_module
-from common.config.subscriber import Subscriber
+from buoy_retriever.config import DatasetBase, DatasetConfigBase
+from buoy_retriever.config import subscriber as subscriber_module
+from buoy_retriever.config.subscriber import Subscriber
 
 
 class SubConfig(DatasetConfigBase):

@@ -148,7 +148,7 @@ services:
       - ./pipeline/s3_timeseries:/home/ioos:cached
       - /home/ioos/.pixi
       - /home/ioos/.cache
-      - ./common/:/home/ioos/common/:cached
+      - ./src/buoy_retriever/:/home/ioos/common/:cached
       - ./docker-data/shared-fs:/mnt/efs/
       - ./docker-data/datasets_config/s3_pipeline/metadata/:/mnt/datasets_config/metadata
       - ./docker-data/test-data:/mnt/test-data:cached
@@ -174,7 +174,7 @@ services:
       - ./pipeline/aveva:/home/ioos:cached
       - /home/ioos/.pixi
       - /home/ioos/.cache
-      - ./common/:/home/ioos/common/:cached
+      - ./src/buoy_retriever/:/home/ioos/common/:cached
       - ./docker-data/shared-fs:/mnt/efs/
     depends_on:
       backend:
@@ -193,7 +193,7 @@ services:
       - ./pipeline/hohonu:/home/ioos:cached
       - /home/ioos/.pixi
       - /home/ioos/.cache
-      - ./common/:/home/ioos/common/:cached
+      - ./src/buoy_retriever/:/home/ioos/common/:cached
       - ./docker-data/shared-fs:/mnt/efs/
       - ./docker-data/test-data:/mnt/test-data:cached
     depends_on:

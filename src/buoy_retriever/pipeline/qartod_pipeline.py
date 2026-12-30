@@ -3,7 +3,7 @@ import numpy as np
 import xarray as xr
 from ioos_qc.config import Config
 
-from common.config.qartod_config import QartodConfig
+from buoy_retriever.config.qartod_config import QartodConfig
 
 
 def qartod_pipeline_ds(

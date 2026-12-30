@@ -3,8 +3,8 @@ from typing import TypeVar
 
 from pydantic import BaseModel, Field
 
-from common.backend_api import BackendAPIClient
-from common.dagster_api import DagsterAPIClient
+from buoy_retriever.backend_api import BackendAPIClient
+from buoy_retriever.dagster_api import DagsterAPIClient
 
 from .dataset import DatasetBase
 

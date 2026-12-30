@@ -96,7 +96,7 @@ def test_materialize_boothbay_dmr(
         partition_key=MONTHLY_PARTITION_KEY,
     )
 
-    # common/paths.py: DATASET_PATH / path_stub / <DESIRED_PATH>, path_stub="hohonu"
+    # src/buoy_retriever/paths.py: DATASET_PATH / path_stub / <DESIRED_PATH>, path_stub="hohonu"
     # (see io.common_resources() in pipeline/hohonu/pipeline.py's build_defs()).
     monthly_nc_dir = e2e_stack.shared_fs_dir / "datasets" / "hohonu" / "boothbay_dmr"
     nc_files = sorted(monthly_nc_dir.rglob("*.nc"))

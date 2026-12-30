@@ -5,4 +5,4 @@ omit =
 
     # Ignore tests and helpers
     tests/*
-    common/test_utils/*
+    src/buoy_retriever/test_utils/*

@@ -128,7 +128,7 @@ backend's health check, not for seeding.
 ## CI
 
 `.github/workflows/e2e.yml` runs the suite on pull requests and pushes to
-`main` that touch `backend/`, `common/`, `pipeline/hohonu/`,
+`main` that touch `backend/`, `src/buoy_retriever/`, `pipeline/hohonu/`,
 `pipeline/_dagster/`, the compose files, or the suite itself. On failure it
 dumps the full compose logs into the Actions log before tearing down.
 

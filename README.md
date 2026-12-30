@@ -10,7 +10,7 @@ This is setup as a mono-repo with a `backend/` Django server exposing Django-Nin
 
 Various `pipeline/`s report their capabilities into the Django backend, and retrieve dataset configurations for them to process. These will largely be implemented in Dagster, but there is the potential for other pipeline (AWS Lambda, Prefect, ...) to interact with the same backend and frontend.
 
-Shared tooling will live in `common/` where they can be incorporated into the backend, pipelines, as well as potentially be published as a PyPI library that can be used in pipelines not included in this repo.
+Shared tooling will live in `src/buoy_retriever/` where they can be incorporated into the backend, pipelines, as well as potentially be published as a PyPI library that can be used in pipelines not included in this repo.
 
 Most users (including RA/DAC admins) however, will be interacting with a Javascript `frontend/` which helps them configure their datasets based on the pipelines capabilities.
 
@@ -100,24 +100,25 @@ Currently there is some testing for common utilities and Hohonu pipelines.
 
 `make test-all` to try to test everything.
 
-- Common - `make test-common` or cd into `common/` then `uv run pytest`. Add `--cov=.` to see coverage (along with other pytest-cov options).
+- Package - `make test-package` or `uv run pytest`. Add `--cov=.` to see coverage (along with other pytest-cov options).
 - Backend -  `make test-backend` with test some of the Django API server.
 - Pipelines
   - S3 Timeseries - `make test-s3-timeseries` for more isolated tests, or `docker compose exec/run s3_timeseries pixi run pytest` which will mount volumes (in case snapshots need to be updated).
     - To run tests with real AWS data, include the `--aws` to `pytest`. This requires AWS credentials that can access the buckets.
   - Hohonu - `make test-hohonu` for a more isolated test, or  `docker compose exec/run hohonu pixi run pytest` will mount volumes (in case snapshots need to be updated).
+- End to End - Test pipeline and backend integration with `make test-e2e` and then `make e2e-down` to make sure things are cleaned up.
 
 Test data is stored in `docker-data/test-data`. This includes dataset configurations, which can be synced to and from the backend.
 
 #### Snapshot Testing
 
-`common/test_utils/snapshot.py` contains Pytest fixtures based on [pytest-regressions](https://pytest-regressions.readthedocs.io/en/latest/index.html) for snapshot testing that use our Dagster IO managers (to make that the formats we actually dump and load data are the same).
+`src/buoy_retriever/test_utils/snapshot.py` contains Pytest fixtures based on [pytest-regressions](https://pytest-regressions.readthedocs.io/en/latest/index.html) for snapshot testing that use our Dagster IO managers (to make that the formats we actually dump and load data are the same).
 
 - `pandas_csv_regression.check(df, basename="test_daily_asset")`
 - `nc_io_regression.check(ds, basename="test_monthly_asset", method="allclose")` (allows selecting which [Xarray test method](https://docs.xarray.dev/en/stable/api/testing.html)).
 
 To use them:
-- Add `pytest_plugins = ["common.test_utils.snapshot"]` to `conftest.py` or to the top of a test file.
+- Add `pytest_plugins = ["buoy_retriever.test_utils.snapshot"]` to `conftest.py` or to the top of a test file.
 - Create `lazy_datadir` and `original_datadir` fixtures to set where the files will be saved.
     ```py
     @pytest.fixture(scope="session")

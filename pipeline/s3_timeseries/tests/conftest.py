@@ -5,9 +5,9 @@ import boto3
 import pytest
 from moto import mock_aws
 
-from common.resource.s3fs_resource import S3Credentials, S3FSResource
+from buoy_retriever.resource.s3fs_resource import S3Credentials, S3FSResource
 
-pytest_plugins = ["common.test_utils.snapshot"]
+pytest_plugins = ["buoy_retriever.test_utils.snapshot"]
 
 
 TEST_DATA_DIR = Path("/mnt/test-data/s3_timeseries/")

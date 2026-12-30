@@ -60,8 +60,8 @@ user:
 shell:
 	docker compose exec backend pixi run python manage.py shell
 
-test-common:
-	cd common; uv run pytest --cov=.
+test-package:
+	uv run pytest
 
 test-backend:
 	docker build -t buoy_retriever-backend backend/
@@ -74,6 +74,10 @@ test-hohonu:
 test-s3-timeseries:
 	docker build -f pipeline/s3_timeseries/Dockerfile -t buoy_retriever-s3_timeseries .
 	docker run -v ./docker-data/test-data:/mnt/test-data buoy_retriever-s3_timeseries pixi run pytest --cov=.
+
+test-aveva:
+	docker build -f pipeline/aveva/Dockerfile -t buoy_retriever-aveva .
+	docker run -v ./docker-data/test-data:/mnt/test-data buoy_retriever-aveva pixi run pytest --cov=.
 
 e2e_compose_command = docker compose -f docker-compose.yaml -f docker-compose.e2e.yaml -p buoy_retriever_e2e --env-file docker-data/secret.e2e.env
 e2e_build_containers = backend dagster_daemon dagster_ui hohonu
@@ -99,4 +103,4 @@ e2e-up: e2e-build
 e2e-down:
 	$(e2e_compose_command) down -v --remove-orphans
 
-test-all: test-common test-backend test-s3-timeseries test-hohonu test-aveva test-e2e
+test-all: test-package test-backend test-s3-timeseries test-hohonu test-aveva test-e2e

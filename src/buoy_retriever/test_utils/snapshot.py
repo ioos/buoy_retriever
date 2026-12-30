@@ -8,13 +8,13 @@ import dagster as dg
 import pytest
 from pytest_regressions.common import perform_regression_check
 
-from common.io import (
+from buoy_retriever.io import (
     Datastore,
     PandasCsvIoManager,
     PandasParquetIoManager,
     XarrayNcIoManager,
 )
-from common.io.base import IOManagerBase
+from buoy_retriever.io.base import IOManagerBase
 
 if TYPE_CHECKING:
     import pandas as pd

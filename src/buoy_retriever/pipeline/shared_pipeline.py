@@ -7,9 +7,9 @@ import pandas as pd
 import xarray as xr
 from pydantic import Field
 
-from common import config
-from common.config import attributes, mappings, qartod_config
-from common.pipeline.qartod_pipeline import qartod_pipeline_ds
+from buoy_retriever import config
+from buoy_retriever.config import attributes, mappings, qartod_config
+from buoy_retriever.pipeline.qartod_pipeline import qartod_pipeline_ds
 
 
 class BaseTimeseriesConfig(

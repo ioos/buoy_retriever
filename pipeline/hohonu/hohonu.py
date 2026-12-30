@@ -7,11 +7,11 @@ import pandas as pd
 import xarray as xr
 from pydantic import Field, ValidationError
 
-from common import assets, config, io
-from common.config import qartod_config
-from common.pipeline.erddap_pipeline import reload_erddap_dataset
-from common.pipeline.qartod_pipeline import qartod_pipeline_ds
-from common.sentry import SentryConfig
+from buoy_retriever import assets, config, io
+from buoy_retriever.config import qartod_config
+from buoy_retriever.pipeline.erddap_pipeline import reload_erddap_dataset
+from buoy_retriever.pipeline.qartod_pipeline import qartod_pipeline_ds
+from buoy_retriever.sentry import SentryConfig
 
 from hohonu_api import HohonuApi
 

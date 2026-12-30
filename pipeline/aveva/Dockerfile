@@ -19,7 +19,7 @@ COPY ${SOURCE}/pyproject.toml ${SOURCE}/pixi.lock ${HOME}/
 RUN --mount=type=cache,id=br_aveva,target=/home/ioos/.cache/rattler/cache,uid=1000,gid=1000
 RUN pixi install -e default
 
-COPY ./common/ ${HOME}/common/
+COPY ./src/buoy_retriever/ ${HOME}/buoy_retriever/
 
 
 

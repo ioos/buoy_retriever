@@ -6,12 +6,12 @@ import pandas as pd
 import pytest
 import xarray as xr
 
-from common import io, test_utils
+from buoy_retriever import io, test_utils
 from pipeline import HohonuDataset, defs_for_dataset
 
 from hohonu_api import HohonuApi
 
-pytest_plugins = ["common.test_utils.snapshot"]
+pytest_plugins = ["buoy_retriever.test_utils.snapshot"]
 
 
 TEST_DATA_DIR = Path("/mnt/test-data/hohonu/")

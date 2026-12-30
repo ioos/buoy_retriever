@@ -8,10 +8,10 @@ import xarray as xr
 from config.aveva_resource import AvevaCredentials, AvevaResource
 from pydantic import Field
 
-from common import assets, config, io
-from common.backend_api import BackendAPIClient
-from common.pipeline.shared_pipeline import BaseTimeseriesConfig
-from common.sentry import SentryConfig
+from buoy_retriever import assets, config, io
+from buoy_retriever.backend_api import BackendAPIClient
+from buoy_retriever.pipeline.shared_pipeline import BaseTimeseriesConfig
+from buoy_retriever.sentry import SentryConfig
 
 sentry = SentryConfig(pipeline_name="aveva")
 

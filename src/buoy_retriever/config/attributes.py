@@ -6,8 +6,8 @@ import xarray as xr
 import yaml
 from pydantic import BaseModel, Field
 
-from ..config.env import METADATA_PATH, METADATA_SERVICE_URL
 from ..ncojson import standardize_ncojson
+from .env import METADATA_PATH, METADATA_SERVICE_URL
 
 # Xarray has typed attributes as dict[Any, Any]
 # https://github.com/pydata/xarray/blob/64704605a4912946d2835e54baa2905b8b4396a9/xarray/namedarray/core.py#L252

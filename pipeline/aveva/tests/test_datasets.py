@@ -7,7 +7,7 @@ import pytest
 import xarray as xr
 from config.aveva_resource import AvevaCredentials, AvevaResource
 
-from common import io, test_utils
+from buoy_retriever import io, test_utils
 from pipeline import AvevaTimeseriesDataset, defs_for_dataset
 
 TEST_DATA_DIR = Path("/mnt/test-data/aveva_timeseries/")

@@ -3,9 +3,9 @@ from pathlib import Path
 import dagster as dg
 import pandas as pd
 
-from common.io import tags as io
-from common.io.csv_io import PandasCsvIoManager
-from common.io.datastore import Datastore
+from buoy_retriever.io import tags as io
+from buoy_retriever.io.csv_io import PandasCsvIoManager
+from buoy_retriever.io.datastore import Datastore
 
 
 def test_csv_io_handle_unpartitioned_output(tmp_path: Path):
