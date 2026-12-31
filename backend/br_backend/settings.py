@@ -98,13 +98,13 @@ MIDDLEWARE = [
     "django.contrib.sessions.middleware.SessionMiddleware",
     "corsheaders.middleware.CorsMiddleware",
     "django.middleware.common.CommonMiddleware",
-    "buoy_retriever.middleware.CustomCsrfMiddleware",
+    "br_backend.middleware.CustomCsrfMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
-ROOT_URLCONF = "buoy_retriever.urls"
+ROOT_URLCONF = "br_backend.urls"
 
 TEMPLATES = [
     {
@@ -121,7 +121,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = "buoy_retriever.wsgi.application"
+WSGI_APPLICATION = "br_backend.wsgi.application"
 
 
 # Database
