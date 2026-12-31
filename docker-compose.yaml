@@ -172,10 +172,11 @@ services:
     - ./docker-data/secret.env
     volumes:
       - ./pipeline/aveva:/app/pipeline/aveva:cached
-      - /home/ioos/.pixi
+      - /app/pipeline/aveva/.pixi
       - /home/ioos/.cache
       - ./src/buoy_retriever/:/app/src/buoy_retriever/:cached
       - ./docker-data/shared-fs:/mnt/efs/
+      - ./docker-data/test-data:/mnt/test-data:cached
     depends_on:
       backend:
         condition: service_healthy
