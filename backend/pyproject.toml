@@ -3,7 +3,7 @@ build-backend = "hatchling.build"
 requires = [ "hatchling" ]
 
 [project]
-name = "backend"
+name = "br-backend"
 version = "0.1.0"
 
 authors = [ { name = "Alex Kerney", email = "abk@mac.com" } ]
@@ -22,7 +22,7 @@ lint.extend-select = [
 ]
 
 [tool.pytest.ini_options]
-DJANGO_SETTINGS_MODULE = "buoy_retriever.settings"
+DJANGO_SETTINGS_MODULE = "br_backend.settings"
 python_files = [ "tests.py", "test_*.py" ]
 
 [tool.pytest_env]
@@ -61,7 +61,7 @@ pytest-env = ">=1.6.0,<2"
 dev = [ "dev" ]
 
 [tool.pixi.feature.dev.tasks]
-pytest = "pytest -vv --ignore=common"
+pytest = "pytest -vv"
 
 [tool.bandit]
 exclude_dirs = [ "tests" ]

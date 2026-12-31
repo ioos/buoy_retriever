@@ -37,7 +37,7 @@ RUN --mount=type=cache,id=br_pixi,target=${USER_HOME}/.cache/rattler/cache,uid=$
 # Copy app source (and only app source)
 COPY --chown=${USER}:${USER} ./*.py ${APP_DIR}/
 COPY --chown=${USER}:${USER} ./account ${APP_DIR}/account
-COPY --chown=${USER}:${USER} ./buoy_retriever ${APP_DIR}/buoy_retriever
+COPY --chown=${USER}:${USER} ./br_backend ${APP_DIR}/br_backend
 COPY --chown=${USER}:${USER} ./datasets ${APP_DIR}/datasets
 COPY --chown=${USER}:${USER} ./pipelines ${APP_DIR}/pipelines
 
