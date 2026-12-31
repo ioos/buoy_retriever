@@ -5,6 +5,7 @@ on:
         branches:
             - main
         paths: &s3_timeseries_paths
+            - pyproject.toml
             - src/buoy_retriever/**
             - pipeline/s3_timeseries/**
             - .github/workflows/_shortsha.yml

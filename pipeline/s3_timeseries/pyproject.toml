@@ -20,20 +20,14 @@ version = "0.1.0"
 [tool.pixi.tasks]
 
 [tool.pixi.dependencies]
-ioos_qc = ">=2.3.0,<3"
 pandas = ">=3.0.1,<4"
 pydantic = ">=2.11.9,<3"
 httpx = ">=0.28.1,<0.29"
-xarray = ">=2025.9.0,<2026"
 netcdf4 = ">=1.7.2,<2"
 sentry-sdk = ">=2.43.0,<3"
-dagster = ">=1.11.11,<2"
 s3fs = ">=2025.9.0,<2026"
 parse = ">=1.20.2,<2"
-dagster-k8s = ">=1!0.27.11,<1!0.28"
-dagster-postgres = ">=1!0.27.11,<1!0.28"
-dagster-aws = ">=1!0.27.11,<1!0.28"
-dagster-graphql = "*"
+dagster-aws = ">=1!0.29.35,<1!0.30"
 
 [tool.pixi.feature.dev.dependencies]
 pytest = "*"
@@ -41,10 +35,15 @@ pytest-recording = ">=0.13.4,<0.14"
 pytest-cov = "*"
 moto = ">=5.1.16,<6"
 pytest-env = ">=1.2.0,<2"
-pytest-regressions = ">=2.11.0,<3"
 
 [tool.pixi.feature.dev.tasks]
-pytest = "pytest -vv --ignore=common --record-mode=once"
+pytest = "pytest -vv --record-mode=once"
 
 [tool.pixi.environments]
 dev = [ "dev" ]
+
+[tool.pixi.pypi-dependencies]
+buoy-retriever = { path = "../../", editable = true, extras = [ "qc" ] }
+
+[tool.pixi.feature.dev.pypi-dependencies]
+buoy-retriever = { path = "../../", editable = true, extras = [ "testing" ] }

@@ -146,7 +146,7 @@ services:
     - ./docker-data/s3_pipeline.env
     volumes:
       - ./pipeline/s3_timeseries:/app/pipeline/s3_timeseries:cached
-      - /home/ioos/.pixi
+      - /app/pipeline/s3_timeseries/.pixi
       - /home/ioos/.cache
       - ./src/buoy_retriever/:/app/src/buoy_retriever/:cached
       - ./docker-data/shared-fs:/mnt/efs/
