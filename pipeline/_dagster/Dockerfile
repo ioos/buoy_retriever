@@ -1,4 +1,5 @@
-FROM ghcr.io/prefix-dev/pixi:0.55.0-noble@sha256:423daf63e4e876ab42b1be9ddee3fc867ba8b9fa511e0634de3b9df12ff1a90d AS base
+#syntax=docker/dockerfile:1.7
+FROM ghcr.io/prefix-dev/pixi:0.87.0-jammy@sha256:ebb961ceb5c70aac0978ec3bcc45e54d9f183957287e3ee6616247958b2cf4ac
 
 ENV PYTHON_USER=ioos
 ENV HOME=/home/${PYTHON_USER}
