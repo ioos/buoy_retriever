@@ -8,5 +8,17 @@
   "lockFileMaintenance": {
     "enabled": true
   },
-  "minimumReleaseAge": "7 days"
+  "minimumReleaseAge": "7 days",
+  "packageRules": [
+    {
+      "description": "Root package is a library: keep minimums, only widen upper bounds",
+      "matchManagers": ["pep621"],
+      "matchFileNames": ["pyproject.toml"],
+      "rangeStrategy": "widen"
+    }
+  ],
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "rangeStrategy": "bump"
+  }
 }
