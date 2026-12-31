@@ -7,8 +7,8 @@ import pytest
 import xarray as xr
 from moto import mock_aws
 
-from common import io, test_utils
-from common.resource.s3fs_resource import S3Credentials, S3FSResource
+from buoy_retriever import io, test_utils
+from buoy_retriever.resource.s3fs_resource import S3Credentials, S3FSResource
 from pipeline import S3TimeseriesDataset, defs_for_dataset
 
 

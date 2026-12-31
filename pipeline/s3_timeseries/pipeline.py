@@ -9,10 +9,10 @@ from dagster_aws.s3.sensor import get_objects
 from parse import parse
 from s3_timeseries import PIPELINE_SLUG, S3TimeseriesConfig, S3TimeseriesDataset
 
-from common import assets, config, io
-from common.backend_api import BackendAPIClient
-from common.resource.s3fs_resource import S3Credentials, S3FSResource
-from common.sentry import SentryConfig
+from buoy_retriever import assets, config, io
+from buoy_retriever.backend_api import BackendAPIClient
+from buoy_retriever.resource.s3fs_resource import S3Credentials, S3FSResource
+from buoy_retriever.sentry import SentryConfig
 
 sentry = SentryConfig(pipeline_name=PIPELINE_SLUG)
 

@@ -5,8 +5,8 @@ HTTP based subscriber for Hohonu datasets.
 from datetime import UTC
 from datetime import datetime as dt
 
-from common.config.dataset import ConfigState
-from common.config.subscriber import Subscriber
+from buoy_retriever.config.dataset import ConfigState
+from buoy_retriever.config.subscriber import Subscriber
 from hohonu import PIPELINE_SLUG, HohonuDataset
 
 

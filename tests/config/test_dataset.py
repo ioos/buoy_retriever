@@ -4,7 +4,7 @@ from pathlib import Path
 import dagster as dg
 import pytest
 
-from common.config import ConfigState, DatasetBase, DatasetConfigBase
+from buoy_retriever.config import ConfigState, DatasetBase, DatasetConfigBase
 
 
 class DatasetTestConfig(DatasetConfigBase):
@@ -66,7 +66,7 @@ class LoadableTestDataset(DatasetBase):
 
 def test_dataset_from_fixture():
     path = (
-        Path(__file__).parent.parent.parent.parent
+        Path(__file__).parent.parent.parent
         / "docker-data/test-data/s3_timeseries/fixtures/empire_met.json"
     )
     created_dt_str = "2026-01-05T21:15:24.530Z"
@@ -77,7 +77,7 @@ def test_dataset_from_fixture():
 
 def test_dataset_from_fixture_approximate_timestamp():
     path = (
-        Path(__file__).parent.parent.parent.parent
+        Path(__file__).parent.parent.parent
         / "docker-data/test-data/s3_timeseries/fixtures/empire_met.json"
     )
     created_dt_str = "2026-01-05T21:15:24.000Z"  # slightly different timestamp
@@ -152,7 +152,7 @@ def test_config_external_asset_observes_edited_version():
 
 def test_dataset_from_fixture_invalid_timestamp():
     path = (
-        Path(__file__).parent.parent.parent.parent
+        Path(__file__).parent.parent.parent
         / "docker-data/test-data/s3_timeseries/fixtures/empire_met.json"
     )
     created_dt_str = "2026-01-01T01:00:00.000Z"

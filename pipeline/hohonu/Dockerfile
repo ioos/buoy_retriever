@@ -18,7 +18,7 @@ COPY ${SOURCE}/pyproject.toml ${SOURCE}/pixi.lock ${HOME}/
 RUN --mount=type=cache,id=br_hohonu,target=/home/ioos/.cache/rattler/cache,uid=1000,gid=1000 \
     pixi install -e default
 
-COPY ./common/ ${HOME}/common/
+COPY ./src/buoy_retriever/ ${HOME}/buoy_retriever/
 
 RUN pixi shell-hook -e default > /shell-hook.sh \
     && echo 'exec "$@"' >> /shell-hook.sh

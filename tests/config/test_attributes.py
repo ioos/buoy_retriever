@@ -2,7 +2,7 @@ from pathlib import Path
 
 import xarray as xr
 
-from common.config.attributes import NcAttributes
+from buoy_retriever.config.attributes import NcAttributes
 
 
 def test_apply_attributes():

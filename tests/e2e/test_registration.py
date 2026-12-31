@@ -1,6 +1,6 @@
 """Verify the pipeline -> backend registration handshake over the real
 docker network: `pipeline/hohonu/pipeline.py`'s `build_defs()` POSTs its
-config schema to the backend via `common.backend_api.BackendAPIClient`
+config schema to the backend via `buoy_retriever.backend_api.BackendAPIClient`
 (see docs/developer/index.md).
 """
 

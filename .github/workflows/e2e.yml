@@ -5,7 +5,7 @@ on:
     branches:
       - main
     paths: &e2e_paths
-      - common/**
+      - src/buoy_retriever/**
       - backend/**
       - pipeline/hohonu/**
       - pipeline/_dagster/**

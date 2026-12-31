@@ -4,7 +4,7 @@ Config subscriber for S3 timeseries datasets
 
 from s3_timeseries import PIPELINE_SLUG, S3TimeseriesDataset
 
-from common.config.subscriber import Subscriber
+from buoy_retriever.config.subscriber import Subscriber
 
 
 class S3TimeseriesSubscriber(Subscriber):

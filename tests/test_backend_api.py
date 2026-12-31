@@ -5,7 +5,7 @@ import httpx
 import pytest
 from pydantic import Field
 
-from common import config
+from buoy_retriever import config
 
 
 class HohonuConfig(
@@ -49,7 +49,7 @@ class HohonuDataset(config.DatasetBase):
 
 
 def test_api_client_key_requires_key(monkeypatch):
-    from common import backend_api
+    from buoy_retriever import backend_api
 
     monkeypatch.setattr(backend_api, "BACKEND_API_KEY", "")
     with pytest.raises(ValueError, match="BACKEND_API_KEY must be set"):
@@ -58,7 +58,7 @@ def test_api_client_key_requires_key(monkeypatch):
 
 def test_register_pipeline_skipped_in_runs(monkeypatch):
     """Runs (DAGSTER_RUN_JOB_NAME set) must not re-register the pipeline"""
-    from common.backend_api import BackendAPIClient
+    from buoy_retriever.backend_api import BackendAPIClient
 
     def fail(*args, **kwargs):
         raise AssertionError("httpx.post should not be called")
@@ -76,7 +76,7 @@ def test_register_pipeline_skipped_in_runs(monkeypatch):
 
 
 def test_datasets_for_pipeline_skips_invalid(monkeypatch):
-    from common.backend_api import BackendAPIClient
+    from buoy_retriever.backend_api import BackendAPIClient
 
     valid = {
         "slug": "good",
@@ -115,7 +115,7 @@ def test_datasets_for_pipeline_skips_invalid(monkeypatch):
 @pytest.mark.vcr()
 def test_can_register_pipeline():
     """Test we can register a pipeline with the backend API"""
-    from common.backend_api import BackendAPIClient
+    from buoy_retriever.backend_api import BackendAPIClient
 
     pipeline = config.PipelineConfig(
         slug="hohonu",
@@ -133,7 +133,7 @@ def test_can_register_pipeline():
 @pytest.mark.vcr()
 def test_can_get_datasets():
     """Test we can get datasets for a pipeline from the backend API"""
-    from common.backend_api import BackendAPIClient
+    from buoy_retriever.backend_api import BackendAPIClient
 
     api_client = BackendAPIClient(api_endpoint="http://localhost:3000/backend/api/")
     datasets = api_client.datasets_for_pipeline(

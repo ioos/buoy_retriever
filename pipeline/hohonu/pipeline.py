@@ -1,8 +1,8 @@
 import dagster as dg
 import sentry_sdk
 
-from common import config, io
-from common.backend_api import BackendAPIClient
+from buoy_retriever import config, io
+from buoy_retriever.backend_api import BackendAPIClient
 from hohonu import PIPELINE_SLUG, HohonuConfig, HohonuDataset, defs_for_dataset
 
 from hohonu_api import HohonuApi

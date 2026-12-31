@@ -4,10 +4,10 @@ from typing import Annotated
 import dagster as dg
 from pydantic import BaseModel, Field
 
-from common import config
-from common.config import s3_source
-from common.pipeline.shared_pipeline import BaseTimeseriesConfig
-from common.readers.pandas_csv import PandasCSVReader
+from buoy_retriever import config
+from buoy_retriever.config import s3_source
+from buoy_retriever.pipeline.shared_pipeline import BaseTimeseriesConfig
+from buoy_retriever.readers.pandas_csv import PandasCSVReader
 
 PIPELINE_SLUG = "s3_timeseries"
 

@@ -4,19 +4,14 @@ on:
     push:
         branches:
             - main
-        paths:
-            - common/**
+        paths: &aveva_paths
+            - src/buoy_retriever/**
             - pipeline/aveva/**
             - .github/workflows/_shortsha.yml
             - .github/workflows/_build_image.yml
             - .github/workflows/pipeline_aveva.yml
     pull_request:
-        paths:
-            - common/**
-            - pipeline/aveva/**
-            - .github/workflows/_shortsha.yml
-            - .github/workflows/_build_image.yml
-            - .github/workflows/pipeline_aveva.yml
+        paths: *aveva_paths
     workflow_dispatch:
 
 jobs:

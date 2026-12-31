@@ -6,7 +6,7 @@ from pathlib import Path
 from dagster import ConfigurableResource
 from pydantic import Field
 
-from common import paths
+from buoy_retriever import paths
 
 
 class Datastore(ConfigurableResource):

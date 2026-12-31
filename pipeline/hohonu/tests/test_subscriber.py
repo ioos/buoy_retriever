@@ -4,7 +4,7 @@ from unittest.mock import Mock
 
 import pytest
 
-from common.config import ConfigState
+from buoy_retriever.config import ConfigState
 from hohonu import PIPELINE_SLUG, HohonuDataset
 from subscriber import HohonuSubscriber
 

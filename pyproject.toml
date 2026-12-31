@@ -1,7 +1,7 @@
 [build-system]
 build-backend = "uv_build"
 
-requires = [ "uv-build>=0.7.19,<0.12" ]
+requires = [ "uv-build>=0.7.19,<0.14" ]
 
 [project]
 name = "buoy-retriever"
@@ -25,7 +25,16 @@ classifiers = [
   "Topic :: Scientific/Engineering",
   "Typing :: Typed",
 ]
-dependencies = [  ]
+dependencies = [
+  "dagster>=1.11.13",
+  "dagster-graphql>=1.11.13",
+  "httpx>=0.28.1",
+  "pyarrow>=24,<25",
+  "pydantic>=2.11.9",
+  "pyyaml>=6.0.3",
+  "sentry-sdk>=2.43,<3",
+  "xarray>=2025.9.1",
+]
 
 urls."Bug Tracker" = "https://github.com/ioos/buoy_retriever/issues"
 urls.Changelog = "https://github.com/ioos/buoy_retriever/releases"
@@ -39,6 +48,8 @@ dev = [
 test = [
   "pytest>=9",
   "pytest-cov>=7",
+  "pytest-env>=1.2",
+  "pytest-recording>=0.13.4",
 ]
 docs = [
   "zensical>=0.0.20",
@@ -108,10 +119,9 @@ lint.per-file-ignores."noxfile.py" = [ "T20" ]
 # the e2e suite legitimately drives `docker compose` via subprocess
 lint.per-file-ignores."tests/e2e/**.py" = [ "S101", "S603", "S607" ]
 
-lint.isort.known-first-party = [ "common" ]
+lint.isort.known-first-party = [ "buoy_retriever" ]
 
 [tool.pylint]
-py-version = "3.10"
 ignore-paths = [ ".*/_version.py" ]
 reports.output-format = "colorized"
 similarities.ignore-imports = "yes"
@@ -126,7 +136,7 @@ messages_control.disable = [
 
 [tool.pytest]
 minversion = "9.0"
-addopts = [ "-ra", "--showlocals", "-v" ]
+addopts = [ "-ra", "--showlocals", "-v", "--cov=." ]
 strict = true
 filterwarnings = [
   "error",
@@ -138,6 +148,13 @@ filterwarnings = [
   # warning on import is benign but tests/e2e imports it (via xarray) to
   # verify NetCDF output.
   "ignore:numpy.ndarray size changed:RuntimeWarning",
+  "ignore:Function `observable_source_asset`:dagster_shared.utils.warnings.BetaWarning",
+  "ignore:Parameter `allow_nonexistent_upstream_partitions`:dagster_shared.utils.warnings.BetaWarning",
+  "ignore:Parameter `include_sources`:dagster_shared.utils.warnings.BetaWarning",
+  # Dagster is calling a deprecated things internally
+  "ignore:Property `OpDefinition.version`:DeprecationWarning",
+  "ignore:'asyncio.iscoroutinefunction' is deprecated:DeprecationWarning",
+
 ]
 log_level = "INFO"
 # tests/e2e needs Docker plus the `e2e` dependency group (uv sync --group e2e)
@@ -149,6 +166,9 @@ testpaths = [
   "tests",
 ]
 
+[tool.pytest_env]
+BACKEND_API_KEY = { value = "br_fake", skip_if_set = true }
+
 [tool.coverage]
 run.source = [ "buoy_retriever" ]
 report.exclude_also = [
@@ -158,7 +178,6 @@ report.exclude_also = [
 
 [tool.mypy]
 files = [ "src", "tests" ]
-python_version = "3.10"
 warn_unused_configs = true
 strict = true
 enable_error_code = [ "ignore-without-code", "redundant-expr", "truthy-bool" ]

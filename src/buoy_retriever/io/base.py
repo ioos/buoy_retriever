@@ -16,7 +16,7 @@ import dagster as dg
 import pandas as pd
 
 # from pydantic import Field
-# from common import paths
+# from buoy_retriever import paths
 # from ..resources.s3fs_resource import S3FSResource
 # from .tags import ALLOW_MISSING_PARTITIONS, DESIRED_PATH, OUTPUT_PATH
 from . import tags

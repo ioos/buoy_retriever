@@ -6,7 +6,11 @@ import pytest
 from dagster import AssetKey
 from dagster_graphql import DagsterGraphQLClient
 
-from common.dagster_api import DagsterAPIClient, coerce_asset_keys, dagster_endpoint
+from buoy_retriever.dagster_api import (
+    DagsterAPIClient,
+    coerce_asset_keys,
+    dagster_endpoint,
+)
 
 
 def test_bare_asset_key_is_rejected():
@@ -64,7 +68,7 @@ def test_graphql_client_is_cached_and_parses_url(monkeypatch):
         def __init__(self, hostname, port_number=None):
             created.append((hostname, port_number))
 
-    monkeypatch.setattr("common.dagster_api.DagsterGraphQLClient", FakeGraphQL)
+    monkeypatch.setattr("buoy_retriever.dagster_api.DagsterGraphQLClient", FakeGraphQL)
     client = DagsterAPIClient(base_url="http://dagster.test:3456", repository="repo")
 
     first = client.graphql_client()

@@ -3,7 +3,7 @@
 import dagster as dg
 import pytest
 
-from common import assets as common_assets
+from buoy_retriever import assets as common_assets
 
 DAILY = dg.DailyPartitionsDefinition(start_date="2025-01-01", end_date="2025-04-01")
 MONTHLY = dg.MonthlyPartitionsDefinition(start_date="2025-01-01", end_date="2025-04-01")

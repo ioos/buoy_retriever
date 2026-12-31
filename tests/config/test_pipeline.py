@@ -1,4 +1,4 @@
-from common.config import DatasetConfigBase, PipelineConfig
+from buoy_retriever.config import DatasetConfigBase, PipelineConfig
 
 
 class DatasetTestConfig(DatasetConfigBase):
