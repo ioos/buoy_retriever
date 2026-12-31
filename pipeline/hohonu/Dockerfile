@@ -1,8 +1,11 @@
 #syntax=docker/dockerfile:1.7
-FROM ghcr.io/prefix-dev/pixi:0.43.3-jammy@sha256:a47be96e31621c1d2fbbfd41546acb96d8877622060782dd3405aacdbe495132
+FROM ghcr.io/prefix-dev/pixi:0.87.0-jammy@sha256:ebb961ceb5c70aac0978ec3bcc45e54d9f183957287e3ee6616247958b2cf4ac
 
 ENV PYTHON_USER ioos
 ENV HOME /home/${PYTHON_USER}
+ENV APP /app
+ENV PIPELINE ${APP}/pipeline/hohonu
+ENV BR_LIB ${APP}/src/buoy_retriever
 ENV SOURCE ./pipeline/hohonu
 
 # Output logging faster
@@ -12,13 +15,18 @@ ENV PYTHONWARNINGS once
 
 ENV PIXI_FROZEN true
 
-WORKDIR ${HOME}
-COPY ${SOURCE}/pyproject.toml ${SOURCE}/pixi.lock ${HOME}/
+# Copy the minimum files needed for pixi to install buoy_retriever's dependencies
+COPY pyproject.toml README.md LICENSE ${APP}/
+COPY src/buoy_retriever/__init__.py ${BR_LIB}/
+
+WORKDIR ${PIPELINE}
+COPY ${SOURCE}/pyproject.toml ${SOURCE}/pixi.lock ${PIPELINE}/
 
 RUN --mount=type=cache,id=br_hohonu,target=/home/ioos/.cache/rattler/cache,uid=1000,gid=1000 \
     pixi install -e default
 
-COPY ./src/buoy_retriever/ ${HOME}/buoy_retriever/
+# Copy the rest of buoy_retriever library as an editable package
+COPY ./src/buoy_retriever/ ${BR_LIB}/
 
 RUN pixi shell-hook -e default > /shell-hook.sh \
     && echo 'exec "$@"' >> /shell-hook.sh
@@ -26,9 +34,9 @@ RUN pixi shell-hook -e default > /shell-hook.sh \
 COPY ${SOURCE}/*.py \
     ${SOURCE}/*.jinja\
     ${SOURCE}/*.yaml \
-    ${HOME}/
+    ${PIPELINE}/
 
-COPY ${SOURCE}/tests/ ${HOME}/tests/
+COPY ${SOURCE}/tests/ ${PIPELINE}/tests/
 
 # COPY ${SOURCE}/platforms \
 #     ${HOME}/platforms

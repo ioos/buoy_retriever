@@ -5,6 +5,7 @@ on:
         branches:
             - main
         paths: &hohonu_paths
+            - pyproject.toml
             - src/buoy_retriever/**
             - pipeline/hohonu/**
             - .github/workflows/_shortsha.yml

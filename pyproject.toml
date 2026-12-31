@@ -28,6 +28,8 @@ classifiers = [
 dependencies = [
   "dagster>=1.11.13",
   "dagster-graphql>=1.11.13",
+  "dagster-k8s>=0.29.35",
+  "dagster-postgres>=0.29.35",
   "httpx>=0.28.1",
   "pyarrow>=24,<25",
   "pydantic>=2.11.9",
@@ -36,6 +38,12 @@ dependencies = [
   "xarray>=2025.9.1",
 ]
 
+optional-dependencies.qc = [
+  "ioos-qc>=3.1.1",
+]
+optional-dependencies.testing = [
+  "pytest-regressions>=3.1.1",
+]
 urls."Bug Tracker" = "https://github.com/ioos/buoy_retriever/issues"
 urls.Changelog = "https://github.com/ioos/buoy_retriever/releases"
 urls.Discussions = "https://github.com/ioos/buoy_retriever/discussions"
@@ -55,11 +63,7 @@ docs = [
   "zensical>=0.0.20",
 ]
 e2e = [
-  "dagster>=1.13.14",
-  "dagster-graphql>=1.13.14",
-  "httpx>=0.28.1",
   "netcdf4>=1.7.3",
-  "xarray>=2025.6.1",
 ]
 
 [tool.ruff]

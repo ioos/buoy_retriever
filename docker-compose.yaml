@@ -145,10 +145,10 @@ services:
     - ./docker-data/secret.env
     - ./docker-data/s3_pipeline.env
     volumes:
-      - ./pipeline/s3_timeseries:/home/ioos:cached
-      - /home/ioos/.pixi
+      - ./pipeline/s3_timeseries:/app/pipeline/s3_timeseries:cached
+      - /app/pipeline/s3_timeseries/.pixi
       - /home/ioos/.cache
-      - ./src/buoy_retriever/:/home/ioos/common/:cached
+      - ./src/buoy_retriever/:/app/src/buoy_retriever/:cached
       - ./docker-data/shared-fs:/mnt/efs/
       - ./docker-data/datasets_config/s3_pipeline/metadata/:/mnt/datasets_config/metadata
       - ./docker-data/test-data:/mnt/test-data:cached
@@ -171,11 +171,12 @@ services:
     - ./docker-data/dagster.env
     - ./docker-data/secret.env
     volumes:
-      - ./pipeline/aveva:/home/ioos:cached
-      - /home/ioos/.pixi
+      - ./pipeline/aveva:/app/pipeline/aveva:cached
+      - /app/pipeline/aveva/.pixi
       - /home/ioos/.cache
-      - ./src/buoy_retriever/:/home/ioos/common/:cached
+      - ./src/buoy_retriever/:/app/src/buoy_retriever/:cached
       - ./docker-data/shared-fs:/mnt/efs/
+      - ./docker-data/test-data:/mnt/test-data:cached
     depends_on:
       backend:
         condition: service_healthy
@@ -190,15 +191,17 @@ services:
     - ./docker-data/dagster.env
     - ./docker-data/secret.env
     volumes:
-      - ./pipeline/hohonu:/home/ioos:cached
-      - /home/ioos/.pixi
+      - ./pipeline/hohonu:/app/pipeline/hohonu:cached
+      - /app/pipeline/hohonu/.pixi/
       - /home/ioos/.cache
-      - ./src/buoy_retriever/:/home/ioos/common/:cached
+      - ./src/buoy_retriever/:/app/src/buoy_retriever/:cached
       - ./docker-data/shared-fs:/mnt/efs/
       - ./docker-data/test-data:/mnt/test-data:cached
     depends_on:
       backend:
         condition: service_healthy
+      erddapper-metadata:
+        condition: service_started
 
   hohonu_subscriber:
     extends:
